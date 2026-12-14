@@ -27,9 +27,12 @@ main{max-width:720px;margin:0 auto;padding:0 16px}
 .q-l{font-size:13px;font-weight:700;color:var(--sub);margin:0 0 8px}
 .q-l b{color:var(--ink);margin-right:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:background .12s,border-color .12s}
+.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:background .12s,border-color .12s,transform .1s}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
 .chip:hover{border-color:#b9b4a9}
+.chip:active{transform:scale(.98)}
+.btn-reset:active{transform:scale(.97)}
+.form button:active,.cta a:active,.auto a:active{transform:scale(.99)}
 .result{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 .result .num{font-size:28px;font-weight:700;color:var(--main);line-height:1;letter-spacing:-.02em}
 .result .num small{font-size:15px;font-weight:700;margin-left:2px}
@@ -40,7 +43,7 @@ main{max-width:720px;margin:0 auto;padding:0 16px}
 h2{font-size:19px;margin:32px 0 8px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 h2 .cnt{font-size:14px;font-weight:600;color:var(--sub)}
 .note{font-size:13px;color:var(--sub);margin:0 0 12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .card h3{font-size:16.5px;margin:0;line-height:1.4;letter-spacing:-.01em}
 .badge{flex:none;font-size:12.5px;font-weight:700;border-radius:8px;padding:4px 8px;white-space:nowrap}
@@ -57,6 +60,7 @@ dd{margin:0}
 .foot{margin-top:12px;font-size:12.5px;color:var(--sub)}
 .golink{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin-top:12px;border:1px solid var(--main);border-radius:12px;color:var(--main);font-weight:700;font-size:14.5px;text-decoration:none}
 .golink:hover{background:var(--soft)}
+.golink:active{background:var(--soft);transform:scale(.995)}
 .golink.muted{border-color:var(--line);color:var(--sub);font-weight:600}
 .cal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .mon{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;min-height:74px}
@@ -91,6 +95,18 @@ footer{max-width:720px;margin:0 auto;padding:16px 16px 48px;font-size:12.5px;col
 footer a{color:var(--main)}
 .empty{color:var(--sub);font-size:14px;padding:16px;border:1px dashed var(--line);border-radius:12px;margin-bottom:16px}
 .empty .btn-reset{margin-top:12px}
+.fade{animation:fadeUp .22s ease both}
+.result .num.pop{animation:pop .24s ease}
+@keyframes fadeUp{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-2px);border-color:#cfc8ba;box-shadow:0 8px 20px rgba(0,0,0,.07)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card:hover{transform:none;box-shadow:none}
+  .chip:active,.btn-reset:active,.golink:active,.form button:active,.cta a:active,.auto a:active{transform:none}
+}
 :focus-visible{outline:3px solid #0b6e4f;outline-offset:2px;border-radius:8px}
 @media (min-width:640px){
   header{padding:40px 24px 48px}
@@ -391,7 +407,11 @@ footer a{color:var(--main)}
     var picked=(sel.gu!=='전체'||sel.biz!=='전체'||sel.int!=='전체');
     return '<div class="empty">'+msg+(picked?'<br><button type="button" class="btn-reset" data-reset="1">조건 초기화</button>':'')+'</div>';
   }
-  function fill(id,list,msg){document.getElementById(id).innerHTML=list.length?list.map(card).join(''):emptyHtml(msg);}
+  function fill(id,list,msg){
+    var el=document.getElementById(id);
+    el.innerHTML=list.length?list.map(card).join(''):emptyHtml(msg);
+    el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade');
+  }
 
   function syncChips(){
     var all=document.querySelectorAll('.chip');
@@ -410,7 +430,9 @@ footer a{color:var(--main)}
     document.getElementById('open-n').textContent=open.length;
     document.getElementById('plan-n').textContent=plan.length;
     document.getElementById('done-n').textContent=done.length;
-    document.getElementById('hit').innerHTML=open.length+'<small>건</small>';
+    var hn=document.getElementById('hit');
+    hn.innerHTML=open.length+'<small>건</small>';
+    hn.classList.remove('pop');void hn.offsetWidth;hn.classList.add('pop');
     var picked=[sel.gu,sel.biz,sel.int].filter(function(v){return v!=='전체';});
     document.getElementById('hit-lbl').textContent=open.length?'지금 신청할 수 있는 지원금':'지금은 이 조건에 맞는 공고가 없어요';
     document.getElementById('hit-sub').textContent=(picked.length?picked.join(' · '):'전체')+' · '+(open.length?'곧 열리는 공고 '+plan.length+'건':'새로 뜨면 무료 알림으로 알려 드려요');
