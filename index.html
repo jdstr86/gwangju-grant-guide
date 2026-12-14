@@ -11,9 +11,10 @@
 <style>
 :root{--bg:#fbfaf7;--card:#fff;--ink:#1d1d1f;--sub:#5f6368;--line:#e6e2da;--main:#0b6e4f;--soft:#e7f3ee;--warn:#b3261e;--warnsoft:#fdecea;--plan:#8a5a00;--plansoft:#fff4dc;--paper:#f6f4ef}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
 a{color:var(--main)}
 header{background:var(--main);color:#fff;padding:32px 16px 40px}
+header .wrap{max-width:720px;margin:0 auto}
 header .tag{font-size:13px;opacity:.85}
 header h1{font-size:26px;margin:8px 0;line-height:1.25;letter-spacing:-.01em}
 header p{margin:0;font-size:15px;opacity:.95;max-width:34ch}
@@ -58,8 +59,8 @@ dd{margin:0}
 .docs{background:var(--paper);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13.5px;line-height:1.5;color:#3a3a3c}
 .docs b{color:var(--ink);display:block;font-size:12.5px;margin-bottom:2px;letter-spacing:.01em}
 .foot{margin-top:12px;font-size:12.5px;color:var(--sub)}
-.golink{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin-top:12px;border:1px solid var(--main);border-radius:12px;color:var(--main);font-weight:700;font-size:14.5px;text-decoration:none}
-.golink:hover{background:var(--soft)}
+.golink{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin-top:12px;border:1px solid #d5d9d4;border-radius:12px;color:var(--main);font-weight:700;font-size:14.5px;text-decoration:none;background:#fff;transition:background .12s,border-color .12s}
+.golink:hover{background:var(--soft);border-color:var(--main)}
 .golink:active{background:var(--soft);transform:scale(.995)}
 .golink.muted{border-color:var(--line);color:var(--sub);font-weight:600}
 .cal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -108,8 +109,7 @@ footer a{color:var(--main)}
   .chip:active,.btn-reset:active,.golink:active,.form button:active,.cta a:active,.auto a:active{transform:none}
 }
 :focus-visible{outline:3px solid #0b6e4f;outline-offset:2px;border-radius:8px}
-@media (min-width:640px){
-  header{padding:40px 24px 48px}
+@media (min-width:640px){  header{padding:40px 24px 48px}
   header h1{font-size:32px}
   header p{font-size:16px}
   main{padding:0 24px}
@@ -119,13 +119,21 @@ footer a{color:var(--main)}
   .card{padding:20px}
   .result .num{font-size:32px}
 }
+@media (max-width:520px){
+  .result{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:8px}
+  .result .num{grid-row:1;grid-column:1;font-size:30px}
+  .result .lbl{grid-row:1;grid-column:2;min-width:0}
+  .result .btn-reset{grid-row:2;grid-column:1/-1;justify-self:end}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="tag">광주 소상공인·1인 사장님용</div>
-  <h1>이번 주에 안 보면<br>내년까지 기다리는 지원금</h1>
-  <p>나랏돈 공고를 쉬운 말로 바꿔서 마감 순으로 모아 뒀어요</p>
+  <div class="wrap">
+    <div class="tag">광주 소상공인·1인 사장님용</div>
+    <h1>이번 주에 안 보면<br>내년까지 기다리는 지원금</h1>
+    <p>나랏돈 공고를 쉬운 말로 바꿔서 마감 순으로 모아 뒀어요</p>
+  </div>
 </header>
 <main>
 
