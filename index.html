@@ -138,6 +138,17 @@ footer a{color:var(--main)}
 .btn-copy:hover{filter:brightness(1.07)}
 .btn-copy:active{transform:scale(.97)}
 .btn-copy[data-done="1"]{background:var(--soft);color:var(--main)}
+.alertbox{margin:24px 0 8px;padding:20px 16px;border:1px solid #cfe3d8;border-radius:16px;background:linear-gradient(180deg,#f1faf5,#ffffff 78%)}
+.alertbox h2{margin:6px 0 6px;font-size:19px;line-height:1.35;letter-spacing:-.01em}
+.alert-k{margin:0;font-size:12.5px;font-weight:800;color:var(--main);letter-spacing:.02em}
+.alert-d{margin:0 0 16px;font-size:14px;color:var(--ink);line-height:1.65}
+.alert-actions{display:flex;flex-wrap:wrap;gap:8px}
+.alert-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid var(--main);background:#fff;color:var(--main);font-size:14.5px;font-weight:800;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .18s ease,filter .18s ease}
+.alert-btn.primary{background:var(--main);color:#fff}
+.alert-btn:hover{filter:brightness(1.05)}
+.alert-btn:active{transform:scale(.98)}
+.alert-note{margin:10px 0 0;font-size:12px;color:var(--sub);line-height:1.6}
+@media (max-width:520px){.alert-actions{flex-direction:column}.alert-btn{width:100%}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#1d1d1f;color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:80}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 footer .srcline{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;line-height:1.7}
@@ -201,6 +212,17 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
       <button type="button" class="btn-reset" data-reset="1">초기화</button>
       <button type="button" class="btn-copy" id="copyCond" data-ga-label="내 조건 결과 복사">내 조건 결과 복사</button>
     </div>
+  </section>
+
+  <section class="alertbox" id="alert" aria-labelledby="alert-h">
+    <p class="alert-k">🔔 광주 새 지원금 · 마감 임박 알림</p>
+    <h2 id="alert-h">새 공고, 일일이 찾지 마세요</h2>
+    <p class="alert-d">매주 놓치기 쉬운 광주시·5개 구청 신규 공고와 마감 임박 소식을 보내드려요.</p>
+    <div class="alert-actions">
+      <a class="alert-btn primary" id="alertEmail" href="#join" data-no-ga data-ga-label="광주_사장님_알림구독">이메일로 새 공고 받기</a>
+      <a class="alert-btn" id="alertCafe" href="https://cafe.daangn.com/gwangju-ilji" target="_blank" rel="noopener" data-no-ga data-ga-label="광주_일지_카페">광주 일지 동네 카페에서 보기</a>
+    </div>
+    <p class="alert-note">신청은 무료예요. 이름과 이메일(또는 문자)만 받고, 언제든 해지할 수 있어요.</p>
   </section>
 
   <h2 id="h-open">지금 신청할 수 있어요 <span class="cnt"><span id="open-n">0</span>건</span></h2>
@@ -613,6 +635,26 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
     var id=b.id||'';
     fire(name,abs(id?'#'+id:'#'+((b.tagName||'').toLowerCase())));
   },true);
+})();
+/* 알림 신청 카드 GA4 — 두 버튼 모두 link_click으로 잡는다 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ga-label]'),function(a){
+    a.addEventListener('click',function(){
+      var name=a.getAttribute('data-ga-label');
+      if(typeof gtag!=='function'||!name) return;
+      var url=a.getAttribute('href')||'';
+      try{
+        gtag('event','link_click',{
+          link_name:name,
+          link_url:url,
+          link_placement:'alertbox',
+          page_group:'gwangju',
+          page_path:location.pathname,
+          transport_type:'beacon'
+        });
+      }catch(e){}
+    });
+  });
 })();
 </script>
 </body>
