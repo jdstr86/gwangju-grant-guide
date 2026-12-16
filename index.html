@@ -595,6 +595,7 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
         copyBtn.dataset.done='1';
         copyBtn.textContent='복사됨';
         toast('내 조건과 추천 공고를 복사했어요');
+        if(typeof gtag==='function'){ try{ gtag('event','copy_result',{page_group:'gwangju',page_path:location.pathname,transport_type:'beacon'}); }catch(e){} }
         setTimeout(function(){copyBtn.dataset.done='0';copyBtn.textContent='내 조건 결과 복사';},1800);
       };
       var fallback=function(){
