@@ -706,8 +706,9 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
 })();
 /* 알림 신청 카드 GA4 — 두 버튼 모두 link_click으로 잡는다 */
 (function(){
-  Array.prototype.forEach.call(document.querySelectorAll('[data-ga-label]'),function(a){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ga-label]:not([data-no-link])'),function(a){
     a.addEventListener('click',function(){
+      if(a.hasAttribute('data-no-link')||(a.closest&&a.closest('[data-no-link]'))) return;
       var name=a.getAttribute('data-ga-label');
       if(typeof gtag!=='function'||!name) return;
       var url=a.getAttribute('href')||'';
