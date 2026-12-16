@@ -155,6 +155,31 @@ footer .srcline{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);b
 footer .srcline b{color:var(--ink)}
 footer .fmore{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:center}
+/* 사장님 서류·매장 준비 추천템 (쿠팡 파트너스) */
+.picks{margin:32px 0 8px}
+.picks h2{margin:0 0 6px}
+.picks .note{margin:0 0 10px}
+.adnote{margin:0 0 14px;padding:10px 12px;border:1px solid #f0dcb4;border-left:4px solid #d99a1b;border-radius:10px;background:#fffaf0;font-size:12.5px;color:#5a4400;line-height:1.6}
+.adnote b{display:inline-block;margin-right:6px;font-size:11.5px;font-weight:800;color:#8a5a00;background:#fff0cc;border-radius:6px;padding:2px 6px}
+.picks-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:10px}
+.pick{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;color:var(--ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.pick:hover{border-color:#cfc8ba;box-shadow:0 8px 20px rgba(0,0,0,.07)}
+.pick:active{transform:scale(.995)}
+.pick img{flex:none;width:84px;height:168px;border-radius:10px;border:1px solid var(--line);background:#fff;object-fit:contain}
+.pick-b{display:flex;flex-direction:column;min-width:0;flex:1}
+.pick-k{font-size:11.5px;font-weight:800;color:var(--main);letter-spacing:.01em}
+.pick-name{font-size:15px;font-weight:700;line-height:1.4;margin-top:2px;letter-spacing:-.01em}
+.pick-d{font-size:13px;color:var(--sub);line-height:1.5;margin-top:4px}
+.pick-p{font-size:14.5px;font-weight:800;margin-top:8px}
+.pick-badge{font-size:11.5px;font-weight:700;color:var(--main);background:var(--soft);border-radius:6px;padding:2px 6px;margin-left:2px}
+.pick-go{font-size:12.5px;font-weight:800;color:var(--main);margin-top:6px}
+@media (prefers-reduced-motion:reduce){.pick:hover{transform:none;box-shadow:none}}
+@media (min-width:640px){
+  .picks-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .pick{flex-direction:column;align-items:stretch;padding:14px}
+  .pick img{width:120px;height:240px;margin:0 auto}
+  .pick-go{margin-top:auto;padding-top:8px}
+}
 </style>
 </head>
 <body>
@@ -339,9 +364,48 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
     <div class="msg" id="msg" role="status"></div>
   </form>
 
+  <section class="picks" id="picks" aria-labelledby="picks-h">
+    <h2 id="picks-h">사장님 서류·매장 준비 추천템</h2>
+    <p class="note">지원금 신청할 때 실제로 손이 가는 물건만 골랐어요. 값은 12월 중순에 본 거라 지금은 다를 수 있어요.</p>
+    <p class="adnote"><b>알려 드려요</b>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 링크를 눌러 사셔도 사장님이 내는 값은 같아요.</p>
+    <div class="picks-grid">
+      <a class="pick" href="https://link.coupang.com/a/jwbuKMv7wi" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="unsafe-url" data-ga-label="추천템_아코디언파일">
+        <img src="https://img5a.coupangcdn.com/image/affiliate/banner/144e0eef6b719acde27bcbd6e554608a@2x.jpg" alt="모던앳 아코디언파일 13칸 정리함, 블랙, 1개" width="120" height="240" loading="lazy">
+        <span class="pick-b">
+          <span class="pick-k">서류 정리</span>
+          <span class="pick-name">모던앳 아코디언파일 13칸</span>
+          <span class="pick-d">신청서에 증빙서류까지 챙기면 종이가 금방 불어나요. 칸마다 나눠 담아 두면 헤맬 일이 없어요.</span>
+          <span class="pick-p">4,620원<span class="pick-badge">로켓배송</span></span>
+          <span class="pick-go">쿠팡에서 보기 →</span>
+        </span>
+      </a>
+      <a class="pick" href="https://link.coupang.com/a/jwbxm0yywm" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="unsafe-url" data-ga-label="추천템_셀카봉삼각대">
+        <img src="https://img5a.coupangcdn.com/image/affiliate/banner/54940d0ad58d3d23abcdaf01ea94d194@2x.jpg" alt="셀루미 메가 스틱 올인원 스마트폰 셀카봉 삼각대 171.7cm, SEL-AT1717M, 화이트 + 블랙, 1개" width="120" height="240" loading="lazy">
+        <span class="pick-b">
+          <span class="pick-k">매장 사진</span>
+          <span class="pick-name">셀루미 스마트폰 삼각대</span>
+          <span class="pick-d">가게 사진, 메뉴 사진, 신청할 때 내는 매장 사진까지. 171.7cm까지 세워 두고 찍어요.</span>
+          <span class="pick-p">12,900원<span class="pick-badge">로켓배송</span></span>
+          <span class="pick-go">쿠팡에서 보기 →</span>
+        </span>
+      </a>
+      <a class="pick" href="https://link.coupang.com/a/jwb4oV923o" target="_blank" rel="nofollow sponsored noopener" referrerpolicy="unsafe-url" data-ga-label="추천템_매출장부">
+        <img src="https://image6.coupangcdn.com/image/affiliate/banner/788c716831c77da95ed548c255c490f5@2x.jpg" alt="양지다이어리 매출장부, 1개입, 1개" width="120" height="240" loading="lazy">
+        <span class="pick-b">
+          <span class="pick-k">매출 장부</span>
+          <span class="pick-name">양지다이어리 매출장부</span>
+          <span class="pick-d">카드 매출 지원금은 작년 매출부터 봐요. 하루 매출 적어 두는 용도로 한 권이면 충분해요.</span>
+          <span class="pick-p">2,400원</span>
+          <span class="pick-go">쿠팡에서 보기 →</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <h2>지난 공고 기록 <span class="cnt"><span id="done-n">0</span>건</span></h2>
   <p class="note">내년에 다시 열릴 때를 대비해 지운 것 없이 남겨 둬요</p>
   <div id="done"></div>
+
 </main>
 <footer>
   여기는 공식 기관이 아니에요 공고를 모아 쉬운 말로 옮긴 곳이라 신청 전에 꼭 원문을 확인해 주세요<br>
