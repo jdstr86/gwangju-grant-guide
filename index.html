@@ -693,6 +693,8 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
     }
     var b=closest(t,'button,[role="button"],input[type="button"],input[type="submit"],label[for],summary');
     if(!b||b.closest('[data-no-ga],[data-no-link]')) return;
+    /* 복사 계열 버튼은 이름에 복사/copy가 있으면 link_click을 남기지 않는다 */
+    if(/(복사|copy)/i.test(label(b))) return;
     /* 복사 버튼은 link_click에서 빼고 copy_result로만 남긴다 */
     if(b.id==='copyCond'||b.id==='copyAll'||b.id==='copySummary'||/(^|\s|-)copy(\s|-|$)/.test(b.className||'')) return;
     var name=label(b);
@@ -711,6 +713,7 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
       if(a.hasAttribute('data-no-link')||(a.closest&&a.closest('[data-no-link]'))) return;
       var name=a.getAttribute('data-ga-label');
       if(typeof gtag!=='function'||!name) return;
+      if(/(복사|copy)/i.test(name)) return; /* 복사 계열은 link_click에서 뺀다 */
       var url=a.getAttribute('href')||'';
       try{
         gtag('event','link_click',{
