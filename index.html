@@ -637,8 +637,24 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
     if(p.get('c2')!=='y'){['biz','gu','dong','year','staff','sales'].forEach(function(k){p.delete(k);});}
     else{Array.prototype.forEach.call(document.querySelectorAll('[data-multi]'),function(box){var v=[];Array.prototype.forEach.call(box.querySelectorAll('input:checked'),function(i){v.push(i.value);});p.set(box.getAttribute('data-multi'),v.join(';'));});}
     if(!window.FORM_URL)return bad('신청 받기를 준비하고 있어요 곧 열려요');
+    if(navigator.onLine===false)return bad('인터넷이 끊겨 있어요 연결된 뒤 다시 눌러 주세요');
+    var btn=F.querySelector('button[type=submit]');
+    if(btn&&btn.disabled)return;
+    if(btn)btn.disabled=true;
     M.textContent='보내는 중이에요';
-    fetch(window.FORM_URL,{method:'POST',mode:'no-cors',body:p}).then(function(){F.reset();document.getElementById('shop').hidden=true;M.textContent='신청됐어요 맞는 공고가 뜨면 알려 드릴게요';}).catch(function(){bad('보내지 못했어요 잠시 뒤 다시 눌러 주세요');});
+    var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},15000);
+    function end(){clearTimeout(tm);if(btn)btn.disabled=false;}
+    fetch(window.FORM_URL,{method:'POST',body:p,signal:ac?ac.signal:undefined})
+      .then(function(r){if(!r.ok)throw new Error('http');return r.json();})
+      .then(function(j){
+        end();
+        if(j&&j.result==='ok'){F.reset();document.getElementById('shop').hidden=true;M.className='msg';M.textContent='신청됐어요 맞는 공고가 뜨면 알려 드릴게요';}
+        else bad('신청이 접수되지 않았어요 이름·연락처·① 동의를 확인하고 다시 눌러 주세요');
+      })
+      .catch(function(err){
+        end();
+        bad(err&&err.name==='AbortError'?'응답이 너무 늦어요 잠시 뒤 다시 눌러 주세요':'신청이 됐는지 확인하지 못했어요 잠시 뒤 한 번 더 눌러 주세요');
+      });
   });
   render();
 })();
