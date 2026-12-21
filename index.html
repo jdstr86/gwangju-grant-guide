@@ -245,8 +245,8 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
     <h2 id="alert-h">새 공고, 일일이 찾지 마세요</h2>
     <p class="alert-d">매주 놓치기 쉬운 광주시·5개 구청 신규 공고와 마감 임박 소식을 보내드려요.</p>
     <div class="alert-actions">
-      <a class="alert-btn primary" id="alertEmail" href="#join" data-no-ga data-ga-label="광주_사장님_알림구독">이메일로 새 공고 받기</a>
-      <a class="alert-btn" id="alertCafe" href="https://cafe.daangn.com/gwangju-ilji" target="_blank" rel="noopener" data-no-ga data-ga-label="광주_일지_카페">광주 일지 동네 카페에서 보기</a>
+      <a class="alert-btn primary" id="alertEmail" href="#join" data-ga-label="광주_사장님_알림구독">이메일로 새 공고 받기</a>
+      <a class="alert-btn" id="alertCafe" href="https://cafe.daangn.com/gwangju-ilji" target="_blank" rel="noopener" data-ga-label="광주_일지_카페">광주 일지 동네 카페에서 보기</a>
     </div>
     <p class="alert-note">신청은 무료예요. 이름과 이메일(또는 문자)만 받고, 언제든 해지할 수 있어요.</p>
   </section>
@@ -413,7 +413,7 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
   3초 체크의 업종·관심 구분은 공고 내용을 보고 자동으로 나눈 참고용이에요<br>
   틀린 내용이 보이면 알려 주세요 확인하고 바로 고칠게요<br><a href="guides/">사장님 길잡이 글</a> · <a href="privacy.html">개인정보 처리방침</a>
   <div class="srcline"><b>기준일 2026-12-16</b> · 공고 원문 출처: 기업마당(bizinfo.go.kr), 광주광역시와 동구·서구·남구·북구·광산구 구청 공고. 카드마다 공고문을 확인한 날짜를 적어 뒀어요.</div>
-  <div class="fmore"><a href="https://jdstr86.github.io/gwangju/">광주 오늘판</a><a href="https://jdstr86.github.io/ai/">AI 실전노트</a></div>
+  <div class="fmore"><a href="https://jdstr86.github.io/january-2027-grants/">2027년 1월 지원금 캘린더</a><a href="https://jdstr86.github.io/gwangju/">광주 오늘판</a><a href="https://jdstr86.github.io/ai/">AI 실전노트</a></div>
 </footer>
 <script>window.FORM_URL="https://script.google.com/macros/s/AKfycbxOqwvsCayZ5ac_0k7eP219ZtyWOGq1caPi-ngCOF8noag66zpn13YCdgItbAZHwRyN/exec";/* 구글 시트 Apps Script 웹 앱 주소를 넣으면 신청이 열려요 */</script>
 <script src="data.js"></script>
@@ -722,28 +722,8 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
     fire(name,abs(id?'#'+id:'#'+((b.tagName||'').toLowerCase())));
   },true);
 })();
-/* 알림 신청 카드 GA4 — 두 버튼 모두 link_click으로 잡는다 */
-(function(){
-  Array.prototype.forEach.call(document.querySelectorAll('[data-ga-label]:not([data-no-link])'),function(a){
-    a.addEventListener('click',function(){
-      if(a.hasAttribute('data-no-link')||(a.closest&&a.closest('[data-no-link]'))) return;
-      var name=a.getAttribute('data-ga-label');
-      if(typeof gtag!=='function'||!name) return;
-      if(/(복사|copy)/i.test(name)) return; /* 복사 계열은 link_click에서 뺀다 */
-      var url=a.getAttribute('href')||'';
-      try{
-        gtag('event','link_click',{
-          link_name:name,
-          link_url:url,
-          link_placement:'alertbox',
-          page_group:'gwangju',
-          page_path:location.pathname,
-          transport_type:'beacon'
-        });
-      }catch(e){}
-    });
-  });
-})();
+/* 알림 신청 카드 GA4 — 2026-12-21: 위 일반 link_click 핸들러가 data-ga-label로 한 번만 집계하도록
+   중복 리스너를 제거하고 두 버튼의 data-no-ga를 해제했다. */
 </script>
 </body>
 </html>
