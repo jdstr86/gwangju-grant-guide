@@ -9,34 +9,83 @@ gtag('js',new Date());
 gtag('config','G-Y4NQ6HPEVG');
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>구직자 허브 — 2027 생활임금 계산기·자소서 30자 체크·광주 일자리 공고 | 광주 사장님 지원금 길잡이</title>
-<meta name="description" content="광주·전남 근교 구직자를 위한 한 페이지 허브예요 2026년 12월 23일 기준으로 2027 생활임금 13,440원 일급·주휴수당·예상 월급 계산기, 자소서 30자 탈락 체크기, 지금 접수 중인 일자리 공고를 마감순으로 모았어요">
-<meta property="og:title" content="광주·전남 근교 구직자 허브 — 급여 계산기·자소서 30자 체크·일자리 공고">
-<meta property="og:description" content="2027 생활임금 13,440원으로 내 월급을 계산하고, 접수 중인 공고를 마감순으로 확인하세요">
+<title>광주·근교 일자리 공고 — 지역별로 바로 보기 | 광주 사장님 지원금 길잡이</title>
+<meta name="description" content="광주 5개 구와 전남 근교 일자리 공고 15건을 마감 빠른 순으로 모았어요 지역(북구·서구·동구·남구·광산구·근교/교육)을 누르면 바로 보고 공고를 누르면 급여·근무조건·자격조건·접수방법·원문 링크가 펼쳐져요">
+<meta property="og:title" content="광주·근교 일자리 공고 — 지역별로 바로 보기">
+<meta property="og:description" content="지역을 누르면 일자리 공고가 바로 보이고 공고를 누르면 상세조건이 펼쳐져요 (2026-12-23 기준 15건)">
 <style>
-:root{--bg:#fbfaf7;--card:#fff;--ink:#1d1d1f;--sub:#5f6368;--line:#e6e2da;--main:#0b6e4f;--soft:#e7f3ee;--warn:#b3261e;--warnsoft:#fdecea;--plan:#8a5a00;--plansoft:#fff4dc;--paper:#f6f4ef}
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d1d1f;--sub:#55595e;--line:#e6e2da;--main:#0b6e4f;--soft:#e7f3ee;--warn:#b3261e;--warnsoft:#fdecea;--plan:#8a5a00;--plansoft:#fff4dc;--paper:#f6f4ef}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%;font-size:17px;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%;font-size:18px;word-break:keep-all;overflow-wrap:break-word}
 a{color:var(--main)}
-header{background:var(--main);color:#fff;padding:24px 16px 36px}
+header{background:var(--main);color:#fff;padding:12px 16px 14px}
 header .wrap{max-width:720px;margin:0 auto}
-header .back{color:#fff;text-decoration:none;font-size:14px;opacity:.9}
-header .tag{font-size:13px;opacity:.85;margin-top:14px}
-header h1{font-size:25px;margin:4px 0 6px;line-height:1.3;letter-spacing:-.01em}
-header p{margin:0;font-size:15px;opacity:.95}
+header .back{color:#fff;text-decoration:none;font-size:13.5px;opacity:.92;display:inline-block}
+header h1{font-size:26px;margin:2px 0 0;line-height:1.25;letter-spacing:-.01em;font-weight:800}
+header .basis{margin:2px 0 0;font-size:14px;opacity:.92}
 main{max-width:720px;margin:0 auto;padding:0 14px}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.03)}
-.intro{margin-top:-20px;position:relative}
-h2{font-size:20px;margin:0 0 8px;line-height:1.35;letter-spacing:-.01em}
-h2 .no{display:inline-block;background:var(--soft);color:var(--main);border-radius:8px;font-size:13.5px;padding:2px 8px;margin-right:6px;vertical-align:2px}
-h3{font-size:17.5px;margin:22px 0 8px}
-.sub{color:var(--sub);font-size:15.5px;margin:0 0 14px;line-height:1.6}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 지역 알약 — 크게, 3열 그리드, 전체는 한 줄 */
+.regions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.fbtn{display:flex;align-items:center;justify-content:center;gap:4px;min-height:52px;padding:4px 6px;font-size:17.5px;font-weight:800;font-family:inherit;line-height:1.2;background:#fff;border:2px solid #cfc8ba;border-radius:12px;color:var(--ink);cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.fbtn .cnt{font-size:14.5px;font-weight:800;opacity:.72}
+.fbtn.all{grid-column:1/-1}
+.fbtn.on{background:var(--main);border-color:var(--main);color:#fff}
+.fbtn.on .cnt{opacity:.92}
+.fbtn:focus-visible,.qbtn:focus-visible,.orig:focus-visible,.glink:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+
+/* 도구 바로가기 알약 2개 */
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0}
+.qbtn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px 8px;font-family:inherit;font-size:16.5px;font-weight:800;color:var(--main);background:var(--soft);border:1.5px solid #b9dfd0;border-radius:999px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.fmsg{font-size:13.5px;color:var(--sub);margin:6px 2px 8px;line-height:1.5}
+
+/* 공고 카드 목록 — 누르면 상세조건이 펼쳐지는 <details> */
+.joblist{display:grid;gap:10px}
+details.job{background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.03);scroll-margin-top:8px}
+details.job[open]{border-color:var(--main)}
+details.job>summary{list-style:none;cursor:pointer;display:block;padding:14px 14px 12px;min-height:48px;touch-action:manipulation}
+details.job>summary::-webkit-details-marker{display:none}
+.jtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.rg{display:inline-block;background:var(--main);color:#fff;border-radius:8px;padding:2px 10px;font-size:17px;font-weight:800;line-height:1.45;white-space:nowrap}
+.rg.edu{background:var(--plansoft);color:var(--plan);border:1.5px solid #e8cf9f;padding:1px 8px;font-size:16px}
+.when{font-size:17px;font-weight:700;color:var(--ink)}
+.when b{font-weight:800}
+.dd{display:inline-block;border-radius:8px;padding:1px 8px;font-size:14.5px;font-weight:800;background:var(--paper);color:var(--sub);border:1px solid var(--line);white-space:nowrap}
+.dd.hot{background:var(--warnsoft);color:var(--warn);border-color:#f3c9c4}
+.jt{display:block;font-size:19.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;margin:6px 0 0}
+.more{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:16px;font-weight:800;color:var(--main)}
+.m-close{display:none}
+.chev{display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--main);margin-left:8px}
+details.job[open] .m-open{display:none}
+details.job[open] .m-close{display:inline}
+details.job[open] .chev{transform:rotate(180deg)}
+.detail{padding:2px 14px 14px;border-top:1.5px solid var(--line);margin-top:0}
+.dgrid{display:grid;gap:8px;margin:12px 0 0}
+.drow{background:var(--paper);border-radius:10px;padding:10px 12px}
+.dk{display:block;font-size:14px;font-weight:800;color:var(--sub);letter-spacing:.01em}
+.dv{display:block;font-size:17.5px;line-height:1.55;font-weight:600;margin-top:2px}
+.caution{background:var(--warnsoft);border:1px solid #f3c9c4;border-radius:12px;padding:12px;margin:10px 0 0;font-size:17px;line-height:1.6;font-weight:600}
+.caution b{display:block;color:var(--warn);font-size:16px;margin-bottom:2px}
+.caution p{margin:0}
+.glink{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:800;color:var(--main);margin:4px 0 0}
+.orig{display:flex;align-items:center;justify-content:center;min-height:54px;margin:12px 0 0;background:var(--main);color:#fff;border-radius:12px;font-size:18px;font-weight:800;text-decoration:none;text-align:center;padding:4px 10px}
+.note{margin:16px 2px 0}
+
+/* 아래로 옮긴 추가 기능 <details> 카드 */
+.sect{font-size:20px;font-weight:800;margin:26px 0 8px;line-height:1.35;letter-spacing:-.01em}
+details.tool{background:var(--card);border:1.5px solid var(--line);border-radius:16px;margin:10px 0 0;box-shadow:0 2px 8px rgba(0,0,0,.03);scroll-margin-top:10px}
+details.tool>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:60px;padding:14px 14px;touch-action:manipulation}
+details.tool>summary::-webkit-details-marker{display:none}
+details.tool .no{flex:0 0 auto;background:var(--soft);color:var(--main);border-radius:8px;font-size:14px;font-weight:800;padding:3px 9px}
+.tool-t{flex:1 1 auto;font-size:18px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+.tchev{flex:0 0 auto;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--main);transition:transform .15s}
+details.tool[open] .tchev{transform:rotate(180deg)}
+.tbody{padding:0 16px 18px;border-top:1px solid var(--line)}
+
+/* 기존 계산기·체크기 스타일 (원문 유지) */
+.sub{color:var(--sub);font-size:15.5px;margin:12px 0 14px;line-height:1.6}
 .small{color:var(--sub);font-size:13.5px;line-height:1.6;margin:8px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.chip{display:inline-block;background:var(--soft);color:var(--main);border-radius:999px;font-size:13.5px;font-weight:700;padding:4px 10px}
-.chip b{font-weight:800}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
-.quick a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;background:var(--soft);border-radius:12px;font-weight:700;font-size:15.5px;text-decoration:none;flex:1 1 auto}
 .field{margin:0 0 16px}
 label{display:block;font-weight:700;font-size:15.5px;margin:0 0 6px}
 input[type=number],textarea{width:100%;font:inherit;font-size:18px;padding:11px 12px;border:1px solid #cfc8ba;border-radius:12px;background:#fff;color:var(--ink);min-height:50px}
@@ -46,7 +95,7 @@ input[type=number]:focus,textarea:focus{outline:3px solid #9ed3c0;outline-offset
 .seg button{flex:1 1 68px;min-height:48px;padding:6px 10px;font-size:16px;font-weight:700;font-family:inherit;background:#fff;color:var(--ink);border:1.5px solid #cfc8ba;border-radius:12px;cursor:pointer;touch-action:manipulation}
 .seg button.on{background:var(--main);border-color:var(--main);color:#fff}
 .seg.wage button{flex:1 1 100%}
-.seg button:focus-visible,.fbtn:focus-visible,.quick a:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.seg button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
 .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
 .tile{background:var(--paper);border-radius:12px;padding:12px}
 .tile span{display:block;font-size:13.5px;color:var(--sub);font-weight:700}
@@ -69,22 +118,12 @@ input[type=number]:focus,textarea:focus{outline:3px solid #9ed3c0;outline-offset
 .badge.safe{background:var(--soft);color:var(--main);border:1.5px solid #b9dfd0}
 .tips{margin:12px 0 0;padding-left:18px;font-size:15px}
 .tips li{margin:6px 0}
-.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.fbtn{min-height:44px;padding:0 12px;font-size:15.5px;font-weight:700;font-family:inherit;background:#fff;border:1.5px solid #cfc8ba;border-radius:999px;color:var(--ink);cursor:pointer;touch-action:manipulation}
-.fbtn.on{background:var(--main);border-color:var(--main);color:#fff}
-table.jobs{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55}
-table.jobs caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-table.jobs th,table.jobs td{border:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-table.jobs th{background:var(--paper);font-size:13.5px;white-space:nowrap}
-table.jobs td.dl b{font-size:15px;white-space:nowrap}
-table.jobs .tm{font-size:13px;color:var(--sub);display:block}
-.dd{display:inline-block;margin-top:3px;background:var(--soft);color:var(--main);border-radius:6px;font-size:12.5px;font-weight:800;padding:1px 6px;white-space:nowrap}
-.dd.hot{background:var(--warnsoft);color:var(--warn)}
-.rg{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:13.5px;font-weight:700;padding:1px 7px;white-space:nowrap}
-.rg.edu{background:var(--plansoft);border-color:#f0dcb4;color:var(--plan);margin-top:4px}
-.job b{display:block;font-size:15.5px}
-.job .ag{display:block;color:var(--sub);font-size:13px;margin-top:2px}
-.job a{display:inline-block;font-size:13.5px;font-weight:700;margin-top:4px}
+
+/* 가이드 카드 */
+section.guides{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+h2{font-size:20px;margin:0 0 8px;line-height:1.35;letter-spacing:-.01em}
+h2 .no{display:inline-block;background:var(--soft);color:var(--main);border-radius:8px;font-size:13.5px;padding:2px 8px;margin-right:6px;vertical-align:2px}
+h3{font-size:17.5px;margin:22px 0 8px}
 .links{display:grid;gap:10px}
 .lcard{display:block;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);background:#fff}
 .lcard b{display:block;font-size:16px;line-height:1.45;color:var(--main)}
@@ -92,22 +131,23 @@ table.jobs .tm{font-size:13px;color:var(--sub);display:block}
 .lcard .go{display:block;font-style:normal;margin-top:8px;font-size:14px;font-weight:700;color:var(--main)}
 .edu{background:var(--paper);cursor:default}
 .edu b{color:var(--ink)}
-.edu a{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;font-size:14px;font-weight:700}
-.join{display:block;text-align:center;background:#1d1d1f;color:#fff;border-radius:12px;padding:14px;font-weight:700;text-decoration:none;margin:18px 0 0}
-@media (max-width:640px){
- table.jobs{display:block}
- table.jobs thead{display:none}
- table.jobs tbody{display:block}
- table.jobs tr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px;background:#fff}
- table.jobs td{display:block;border:0;padding:0}
- table.jobs td.dl{grid-column:1;order:1}
- table.jobs td.rgcell{grid-column:2;order:2;text-align:right}
- table.jobs td.job{grid-column:1/-1;order:3;margin:6px 0 8px}
- table.jobs td.qty,table.jobs td.pay,table.jobs td.how{grid-column:1/-1;display:flex;gap:8px;padding:7px 0 0;margin-top:7px;border-top:1px dashed var(--line);font-size:15px}
- table.jobs td.qty::before,table.jobs td.pay::before,table.jobs td.how::before{content:attr(data-label);flex:0 0 70px;font-size:13px;font-weight:700;color:var(--sub);padding-top:2px}
- .job b{font-size:17px}
- .tile b{font-size:18px}
- .tile.main b{font-size:22px}
+.edu a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:14px;font-weight:700}
+.join{display:block;text-align:center;background:#1d1d1f;color:#fff;border-radius:12px;padding:16px;font-weight:700;font-size:17px;text-decoration:none;margin:18px 0 0}
+
+@media (max-width:400px){
+  header h1{font-size:24px}
+  .fbtn{font-size:17px}
+  .fbtn .cnt{font-size:14px}
+  .qbtn{font-size:16px}
+  .jt{font-size:19px}
+  .when{font-size:17px}
+  .dv{font-size:17.5px}
+}
+@media (min-width:640px){
+  .regions{grid-template-columns:repeat(7,1fr)}
+  .fbtn.all{grid-column:auto}
+  .fbtn{font-size:16.5px}
+  .qbtns{grid-template-columns:repeat(2,minmax(0,220px))}
 }
 footer{max-width:720px;margin:0 auto;padding:10px 18px 40px;font-size:12.5px;color:var(--sub);line-height:1.7}
 footer a{color:var(--main)}
@@ -117,25 +157,310 @@ footer a{color:var(--main)}
 </head><body>
 <header><div class="wrap">
   <a class="back" href="../">← 광주 사장님 지원금 길잡이</a>
-  <div class="tag">구직자 허브 · 2026-12-23 기준</div>
-  <h1>광주·전남 근교 구직자 허브</h1>
-  <p>일자리 공고, 급여 계산기, 자소서 30자 체크기를 한 페이지에 모았어요</p>
+  <h1>광주·근교 일자리 공고</h1>
+  <p class="basis">2026-12-23 기준 · 마감 빠른 순</p>
 </div></header>
 <main>
 
-<section class="intro" aria-label="요약">
-  <p class="chips"><span class="chip">2026-12-23 기준</span><span class="chip">지금 접수·예정 <b>15건</b></span><span class="chip">12월 안에 마감 <b>12건</b></span></p>
-  <p>광주 5개 구와 전남 근교에서 지금 접수 중이거나 곧 접수하는 일자리 공고를 마감순으로 정리했어요 2027년 생활임금 시급 13,440원으로 내 일급·주휴수당·예상 월급을 바로 계산해 보고 자기소개서 항목이 30자를 넘는지도 붙여넣기로 확인해 보세요</p>
-  <nav class="quick" aria-label="바로 가기">
-    <a href="#calc">급여 계산기</a>
-    <a href="#check30">자소서 30자 체크기</a>
-    <a href="#jobs">일자리 공고</a>
-  </nav>
-  <p class="small">기준일은 2026년 12월 23일이에요 마감일·모집인원·급여는 기관 사정이나 추가·취소 공고로 바뀔 수 있으니 지원 전에 꼭 원문 공고를 확인해 주세요 여기는 공식 기관이 아니에요</p>
+<section id="jobs" aria-label="광주·근교 일자리 공고 목록">
+  <div class="regions" role="group" aria-label="지역 고르기">
+    <button type="button" class="fbtn all on" data-f="all" aria-pressed="true">전체 <span class="cnt">15</span></button>
+    <button type="button" class="fbtn" data-f="북구" aria-pressed="false">북구 <span class="cnt">4</span></button>
+    <button type="button" class="fbtn" data-f="서구" aria-pressed="false">서구 <span class="cnt">5</span></button>
+    <button type="button" class="fbtn" data-f="동구" aria-pressed="false">동구 <span class="cnt">1</span></button>
+    <button type="button" class="fbtn" data-f="남구" aria-pressed="false">남구 <span class="cnt">1</span></button>
+    <button type="button" class="fbtn" data-f="광산구" aria-pressed="false">광산구 <span class="cnt">3</span></button>
+    <button type="button" class="fbtn" data-f="근교교육" aria-pressed="false">근교/교육 <span class="cnt">2</span></button>
+  </div>
+
+  <div class="qbtns">
+    <button type="button" class="qbtn" data-open="calc" aria-controls="calc">💰 급여 계산기</button>
+    <button type="button" class="qbtn" data-open="check30" aria-controls="check30">✍️ 자소서 체크</button>
+  </div>
+  <p id="fmsg" class="fmsg" aria-live="polite">전체 15건을 마감 빠른 순으로 보여 주고 있어요</p>
+
+  <div class="joblist" id="jobList">
+    <details class="job" data-g="서구">
+      <summary>
+        <span class="jtop"><span class="rg">서구</span><span class="when"><b>12/24(목) 마감</b> · 1명</span><span class="dd hot">내일 마감</span></span>
+        <span class="jt">서광주세무서 공무직근로자(환경관리직) 채용</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">급여 공고문 확인 · 장애인 채용 우대</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">1명</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">장애인 채용 우대 (그 밖의 응시 자격은 공고문 확인)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">이메일 또는 방문 (접수 12.14~12.24)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">서광주세무서 · 문의 062-380-5242</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>마감이 12월 24일까지예요 접수는 12.14~12.24이고 이메일이나 방문으로 받아요 급여·제출서류는 나라일터 원문 공고에서 꼭 확인하고 문의는 062-380-5242로 하세요</p></div>
+        <a class="orig" href="https://www.gojobs.go.kr/apmView.do?empmnsn=401837" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="광산구">
+      <summary>
+        <span class="jtop"><span class="rg">광산구</span><span class="when"><b>12/24(목) 마감</b> · 인원 공고문 확인</span><span class="dd hot">내일 마감</span></span>
+        <span class="jt">2026년 다함께돌봄센터(늘봄) 돌봄교사 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">보건복지부 2027년 다함께돌봄사업 지침 인건비 기준 · 하루 4시간 30분(휴게 30분 포함) · 주 5일 · 계약직</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">공고문 확인</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공고문 확인 (돌봄교사 자격·경력 조건은 원문 공고 참고)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인 (접수 12.8~12.24)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">사단법인 광주디아코니아 · 광산구 다함께돌봄센터 늘봄</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>하루 4시간 30분(휴게 30분 포함) · 주 5일 계약직이에요 접수는 12.8~12.24까지이고 기관 공고문에서 자격·제출서류를 확인하세요</p></div>
+        <a class="orig" href="https://www.gwangsan.go.kr/boardView.do?boardId=NEWS_NEW&amp;pageId=www3&amp;seq=734553" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="남구">
+      <summary>
+        <span class="jtop"><span class="rg">남구</span><span class="when"><b>12/24(목) 마감</b> · 인원 공고문 확인</span><span class="dd hot">내일 마감</span></span>
+        <span class="jt">2027년 빛여울초등학교 시설관리직 대체인력 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">급여 공고문 확인 · 시설관리직 대체인력</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">공고문 확인</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공고문 확인 (시설관리직 대체인력 응시 자격은 원문 공고 참고)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인 (접수 12.22~12.24)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">전남광주통합특별시교육청 남구 빛여울초등학교</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>접수 기간이 12.22~12.24로 짧아요 근무기간·급여·자격은 원문 공고에서 확인하세요</p></div>
+        <a class="orig" href="https://www.g-riseon.or.kr/287/partTimeJobInfo.do?q=YWN0JTNEdmlldyUyNlBhZ2VOdW0lM0Q0JTI2c2VxJTNEMjc2MA%3D%3D" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="북구">
+      <summary>
+        <span class="jtop"><span class="rg">북구</span><span class="when"><b>12/24(목) 마감</b> · 10명</span><span class="dd hot">내일 마감</span></span>
+        <span class="jt">2027년 북구 구립도서관 자료실 주말 근무자 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">급여 공고문 확인 · 주말 근무(근무지 배정)</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">10명 (구립도서관 5개관 주말 자료실)</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공고문 확인</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인 (접수 12.23~12.24)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">북구청 도서관과</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>주말 근무이고 구립도서관 5개관 중 근무지가 배정돼요 접수는 12.23~12.24 이틀만 받아요</p></div>
+        <a class="orig" href="https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=59071&amp;subCheck=Y" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="근교교육">
+      <summary>
+        <span class="jtop"><span class="rg">곡성</span> <span class="rg edu">근교</span><span class="when"><b>12/28(월) 10:00 마감</b> · 1명</span><span class="dd">D-5</span></span>
+        <span class="jt">2027년 곡성교육문화회관 지방공무원(열관리운영) 기간제 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">결원대체 기간제 · 급여·세부 업무 공고문 확인</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">1명</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공고문 확인 (열관리운영 기간제 응시 자격은 원문 공고 참고)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인 (접수 12.22~12.28 10:00)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">전남광주통합특별시교육청 곡성교육문화회관</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>마감이 12월 28일 오전 10시까지예요 결원대체 기간제라 급여·근무기간·자격은 공고문에서 확인하세요</p></div>
+        <a class="orig" href="https://www.g-riseon.or.kr/287/partTimeJobInfo.do?q=YWN0JTNEdmlldyUyNlBhZ2VOdW0lM0QzJTI2c2VxJTNEMjg3NA%3D%3D" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="서구">
+      <summary>
+        <span class="jtop"><span class="rg">서구</span><span class="when"><b>12/28(월) 17:00 마감</b> · 15명</span><span class="dd">D-5</span></span>
+        <span class="jt">2027년 장애인일자리사업 참여자 추가 모집 공고(1차)</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">급여 공고문 확인 · 2027년 참여자 모집</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">15명 (일반형 전일제 13 · 시간제 2)</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">장애인일자리사업 참여 자격은 공고문 확인 (일반형 전일제 13명·시간제 2명)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인 (접수 12.18~12.28)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">서구청 장애인희망복지과</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>마감이 12월 28일 17:00까지예요 참여 자격과 제출서류·근무조건은 원문 공고문에서 확인하세요</p></div>
+        <a class="orig" href="https://www.seogu.gwangju.kr/api/eminwon/gosiXmlView.es?method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;mid=a10807010000&amp;not_ancmt_mgt_no=57122" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="광산구">
+      <summary>
+        <span class="jtop"><span class="rg">광산구</span><span class="when"><b>12/28(월) 17:00 마감</b> · 3명</span><span class="dd">D-5</span></span>
+        <span class="jt">2027년 광산구 아이돌봄제공기관(2권역) 직원 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">주 40시간 · 성평등가족부 아이돌봄 지원사업 지침 기준 · 급여 공고문 확인</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">3명</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공고문 확인</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인 (접수 12.14~12.28 17:00)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">광산구청 여성아동과 · 수행 세원사회적협동조합</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>주 40시간 근무이고 수행기관은 세원사회적협동조합이에요 마감이 12월 28일 17:00까지이고 자격·급여는 공고문에서 확인하세요</p></div>
+        <a class="orig" href="https://www.gwangsan.go.kr/boardView.do?boardId=NEWS_NEW&amp;pageId=www3&amp;seq=4404575" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="광산구">
+      <summary>
+        <span class="jtop"><span class="rg">광산구</span><span class="when"><b>12/28(월) 마감</b> · 1명</span><span class="dd">D-5</span></span>
+        <span class="jt">월곡2동 도시재생뉴딜사업 도시재생현장지원센터 현장활동가 모집 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">시급 22,040원(연구보조원 단가) · 주 22시간·월 100시간 · 2027년 1~2월</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">1명</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공고문 확인</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">방문만 · 광산구청 5층 도시계획과 · 평일 09~17시</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">광산구청 도시계획과</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>방문 접수만 돼요 본인이 광산구청 5층 도시계획과로 평일 09~17시(점심시간 제외)에 가야 해요 서류 발표 12.29 · 면접 12.30 · 최종 발표 12.31 일정이에요</p></div>
+        <a class="orig" href="https://www.gwangsan.go.kr/notView.do?notSn=45102&amp;pageId=www12" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="서구">
+      <summary>
+        <span class="jtop"><span class="rg">서구</span><span class="when"><b>12/29(화) 마감</b> · 2명</span><span class="dd">D-6</span></span>
+        <span class="jt">2027년 상반기 광천동 마을환경정비 기간제근로자 모집 재공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">시급 13,440원(2027 서구 생활임금) · 하루 3시간(09:00~12:00) · 주 5일 · 4대보험·주휴수당 포함</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">2명</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공고문 확인</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인 (접수 12.22~12.29)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">서구 광천동행정복지센터</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>재공고예요 하루 3시간(09:00~12:00) 근무이고 시급 13,440원에 4대보험·주휴수당이 포함돼요 접수 기간은 12.22~12.29이고 접수처·서류는 원문 공고문에서 확인하세요</p></div>
+        <a class="orig" href="https://www.seogu.gwangju.kr/api/eminwon/employXmlView.es?method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;mid=a10810010000&amp;not_ancmt_mgt_no=57148" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="동구 근교교육">
+      <summary>
+        <span class="jtop"><span class="rg">동구</span> <span class="rg edu">교육</span><span class="when"><b>12/29(화) 마감</b> · 센터 문의</span><span class="dd">D-6</span></span>
+        <span class="jt">한 방에 끝내는 AI 왕초보를 위한 인공지능 (2026년 12월)</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">온라인 진행 · 교육기간 2026-12-23~2027-02-12 · 수강료 39,600원(국민내일배움카드)</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">센터 문의</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">국민내일배움카드 과정(수강료 39,600원) · 세부 수강 자격은 센터 확인</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">센터 홈페이지 확인 (접수 12.14~12.29)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">광주여성인력개발센터</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>일자리 공고가 아니라 교육 과정이에요 온라인으로 진행되고 교육기간은 2026-12-23~2027-02-12예요 접수는 12.14~12.29까지이고 자세한 내용은 센터 홈페이지에서 확인하세요</p></div>
+        <a class="orig" href="https://www.womencenter.or.kr/wp_program/index.html?code=ncs&amp;mode=list" target="_blank" rel="noopener">센터 프로그램 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="북구">
+      <summary>
+        <span class="jtop"><span class="rg">북구</span><span class="when"><b>12/31(목) 18:00 마감</b> · 2명</span><span class="dd">D-8</span></span>
+        <span class="jt">기간제근로자(재활용품 거점수거시설 관리원) 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">하루 6시간 이내(토요일 포함) · 주 5일 · 만 65세 이상(1962-01-01 이전 출생) · 급여 공고문 미기재(2027 생활임금 시급 13,440원 참고)</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">2명</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">만 65세 이상(1962-01-01 이전 출생) · 차를 소유하고 운전할 수 있는 사람 (운전면허증 사본·자동차등록증 사본 제출)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">방문·이메일(서명 스캔본) · 12.31 18:00 도착분 · 062-410-6521 확인 (접수 12.28~12.31)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">북구청 청소행정과</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>방문·이메일만 돼요(우편·팩스 불가) 이메일은 서명하거나 날인한 종이 서류를 스캔해서 casschun@korea.kr로 보내고 12.31 18:00 도착분만 인정돼요 보낸 뒤에는 꼭 062-410-6521로 접수 확인을 하세요 주민등록초본은 공고일(12/21) 이후 발급분이어야 하고 운전면허증 사본·자동차등록증 사본이 빠지면 안 돼요 자기소개서는 A4 한 장에 경력 중심으로 쓰세요</p></div>
+      <a class="glink" href="../guides/visit-application-checklist.html">탈락 함정 자세히 보기 →</a>
+        <a class="orig" href="https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=59091&amp;subCheck=Y" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="서구">
+      <summary>
+        <span class="jtop"><span class="rg">서구</span><span class="when"><b>12/31(목) 마감</b> · 4명</span><span class="dd">D-8</span></span>
+        <span class="jt">2027년 푸른서구청소기동반 기간제근로자 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">시간당 13,440원(2027 서구 생활임금) · 하루 5시간(09:00~15:00) · 주 5일 · 만 60세 이상 · 4대보험·주휴수당·연차수당</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">4명</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">만 60세 이상</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">방문 또는 이메일 · 서구청 6층 자원순환과 (접수 12.21~12.31)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">서구청 자원순환과</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>접수는 12.21~12.31까지이고 서구청 6층 자원순환과 방문 또는 이메일로 내면 돼요</p></div>
+        <a class="orig" href="https://www.seogu.gwangju.kr/api/eminwon/employXmlView.es?method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;mid=a10810010000&amp;not_ancmt_mgt_no=57116" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="북구">
+      <summary>
+        <span class="jtop"><span class="rg">북구</span><span class="when"><b>2027.1.5(화) 마감</b> · 4명</span><span class="dd">D-13</span></span>
+        <span class="jt">2027년 북구보건소 건강주치의제 시범사업 기간제근로자 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">월 2,808,960원(4대보험 포함·2027 북구 생활임금) · 주 5일 하루 8시간 · 2027년 1~12월</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">4명 (간호사 1·물리치료사 1·사회복지사 1·영양사 1)</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">간호사 1·물리치료사 1·사회복지사 1·영양사 1 (직종별 면허·자격은 공고문 확인)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인 (접수 2027.1.4~1.5)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">북구보건소 건강주치의추진단</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>접수는 2027년 1월 4일~5일 이틀간이에요 직종별 자격·면허 조건과 제출서류는 원문 공고문에서 확인하세요</p></div>
+        <a class="orig" href="https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=59140&amp;subCheck=Y" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="북구">
+      <summary>
+        <span class="jtop"><span class="rg">북구</span><span class="when"><b>2027.1.5(화) 18:00 마감</b> · 54명</span><span class="dd">D-13</span></span>
+        <span class="jt">2027년 공원녹지과 기간제근로자 채용 공고</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">일급 80,640~129,040원(하루 6·8시간·단순·기능) · 주 5일(공원관리 단순 주말조 주 2일) · 2027년 2~11월</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">54명 (공원관리 25·시설녹지 4·각화저수지 6·맨발산책로 2·가로수 17)</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공원관리 25·시설녹지 4·각화저수지 6·맨발산책로 2·가로수 17명 (응시 분야 5개 중 하나만, 기능·단순 중 하나만 선택)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">방문만(본인) · 09~18시·점심 12~13시 제외 · 북구 우치로 77 신관 5층 (접수 2027.1.4~1.5)</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">북구청 공원녹지과</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>방문 접수만 되고 본인이 신분증을 챙겨 북구 우치로 77 신관 5층으로 가야 해요 접수는 2027.1.4~1.5 09~18시이고 점심시간 12~13시는 받지 않아요 자기소개서 항목당 30자 미만이면 탈락이고 공고문 양식 그대로 낱장으로 내야 해요(스테이플러 금지) 주민등록초본은 공고일(12/21) 이후 발급분이어야 해요 다른 공원녹지과 기간제에 중복 지원하면 모두 불합격이에요</p></div>
+      <a class="glink" href="../guides/visit-application-checklist.html">탈락 함정 자세히 보기 →</a>
+        <a class="orig" href="https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=59077&amp;subCheck=Y" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+    <details class="job" data-g="서구">
+      <summary>
+        <span class="jtop"><span class="rg">서구</span><span class="when"><b>2027.1.7(목) 마감</b> · 53명</span><span class="dd">D-15</span></span>
+        <span class="jt">광주 서구시설관리공단 2027년 기간제근로자 통합채용 공고 (53명)</span>
+        <span class="more"><span class="m-open">눌러서 상세조건 보기</span><span class="m-close">상세조건 접기</span><span class="chev" aria-hidden="true"></span></span>
+      </summary>
+      <div class="detail">
+        <div class="dgrid">
+          <div class="drow"><span class="dk">급여·근무조건</span><span class="dv">세부 직무·급여 공고문 확인</span></div>
+          <div class="drow"><span class="dk">모집인원</span><span class="dv">53명</span></div>
+          <div class="drow"><span class="dk">자격조건</span><span class="dv">공고문 확인 (직무별 자격이 달라요)</span></div>
+          <div class="drow"><span class="dk">접수방법</span><span class="dv">공고문 확인</span></div>
+          <div class="drow"><span class="dk">기관</span><span class="dv">서구시설관리공단</span></div>
+        </div>
+        <div class="caution"><b>⚠ 놓치면 떨어져요</b><p>53명 통합채용이라 직무마다 자격·급여가 달라요 희망 직무의 조건은 공단 홈페이지 공고문에서 확인하세요 마감은 2027년 1월 7일이에요</p></div>
+        <a class="orig" href="https://seogufmc.or.kr/board.es?act=view&amp;bid=0006&amp;list_no=1941&amp;mid=a10201020100" target="_blank" rel="noopener">원문 공고 보기 →</a>
+      </div>
+    </details>
+  </div>
+
+  <p class="small note">2026년 12월 23일 저녁에 모은 일자리 공고 중 마감이 12월 24일 이후인 것만 마감 빠른 순으로 추렸어요 급여·모집인원에 '공고문 확인'이라고 적힌 곳은 확인된 내용이 없어 추정해서 적지 않았어요 동구 '교육' 표시 1건은 일자리가 아니라 광주여성인력개발센터 교육 과정이에요 지원 전에 꼭 원문 공고를 보고 접수처·서류·자격을 확인하세요 여기는 공식 기관이 아니에요</p>
 </section>
 
-<section id="calc" aria-labelledby="calc-h">
-  <h2 id="calc-h"><span class="no">계산기</span>2027 생활임금·주휴수당·실수령 간이 계산기</h2>
+<h2 class="sect" id="tools-h">추가 기능</h2>
+<details class="tool" id="calc" aria-labelledby="calc-h">
+  <summary><span class="no">계산기</span><span class="tool-t" id="calc-h">2027 생활임금·주휴수당·실수령 간이 계산기</span><span class="tchev" aria-hidden="true"></span></summary>
+  <div class="tbody">
   <p class="sub">2027년 전남광주 생활임금 시급 13,440원이 기본값이에요 하루 근무시간과 주 근무일수를 고르면 바로 계산돼요</p>
 
   <div class="field">
@@ -190,10 +515,11 @@ footer a{color:var(--main)}
     <b>4대보험·세금은 빠지지 않은 세전 금액이에요</b>
     <p>근로자 부담 국민연금·건강보험·고용보험(산재는 사업주 부담)과 소득세를 떼면 실제 통장에 들어오는 돈은 줄어요 공제액은 사업장·소득·가족 수에 따라 달라서 여기서는 계산하지 않아요 정확한 공제액은 국민건강보험공단(1577-1000)·근로복지공단·계약서·급여명세서에서 확인하세요</p>
   </div>
-</section>
-
-<section id="check30" aria-labelledby="chk-h">
-  <h2 id="chk-h"><span class="no">체크</span>자소서 항목 30자 탈락 체크기</h2>
+  </div>
+</details>
+<details class="tool" id="check30" aria-labelledby="chk-h">
+  <summary><span class="no">체크</span><span class="tool-t" id="chk-h">자소서 항목 30자 탈락 체크기</span><span class="tchev" aria-hidden="true"></span></summary>
+  <div class="tbody">
   <p class="sub">북구 공원녹지과를 비롯한 구청 기간제 공고에는 자기소개서 항목을 30자 미만으로 쓰면 불합격이라는 규칙이 있어요 항목 하나를 붙여넣고 30자가 넘는지 바로 확인하세요</p>
   <label for="cover">자기소개서 항목 붙여넣기</label>
   <textarea id="cover" rows="5" placeholder="평소 공원을 산책하다 잡초와 쓰레기가 쌓인 곳을 자주 봤고 전에 아파트 조경 보조로 예초를 도와본 적이 있어요"></textarea>
@@ -210,153 +536,10 @@ footer a{color:var(--main)}
     <li>학교명·출생지·부모 직업·가족관계 같은 개인 신상은 블라인드 처리되고 감점돼요</li>
   </ul>
   <p class="small">이 기준은 북구 공원녹지과 공고문에 적힌 내용이에요 다른 기관 공고는 글자 수 기준이 다를 수 있으니 공고문을 먼저 확인하세요</p>
-</section>
-
-<section id="jobs" aria-labelledby="jobs-h">
-  <h2 id="jobs-h"><span class="no">공고</span>지금 접수·예정 중인 광주·근교 일자리</h2>
-  <p class="sub">2026년 12월 24일 이후 마감인 공고만 마감순으로 정리했어요 (2026-12-23 기준 15건 · 중복 공고 1건 제외)</p>
-
-  <div class="filters" role="group" aria-label="지역 필터">
-    <button type="button" class="fbtn on" data-f="all" aria-pressed="true">전체 15</button>
-    <button type="button" class="fbtn" data-f="북구" aria-pressed="false">북구 4</button>
-    <button type="button" class="fbtn" data-f="서구" aria-pressed="false">서구 5</button>
-    <button type="button" class="fbtn" data-f="광산구" aria-pressed="false">광산구 3</button>
-    <button type="button" class="fbtn" data-f="동구" aria-pressed="false">동구 1</button>
-    <button type="button" class="fbtn" data-f="남구" aria-pressed="false">남구 1</button>
-    <button type="button" class="fbtn" data-f="근교교육" aria-pressed="false">근교/교육 2</button>
   </div>
-  <p id="fmsg" class="small" aria-live="polite">전체 15건을 마감순으로 보여 주고 있어요</p>
+</details>
 
-  <table class="jobs" id="jobTable">
-    <caption>2026년 12월 23일 기준 마감순 일자리 공고 표</caption>
-    <thead><tr><th>마감일</th><th>지역</th><th>공고·기관</th><th>모집인원</th><th>급여·조건</th><th>접수방식</th></tr></thead>
-    <tbody>
-      <tr data-g="서구">
-        <td class="dl" data-label="마감일"><b>12.24(목)</b><span class="dd hot">D-1</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">서구</span></td>
-        <td class="job" data-label="공고"><b>서광주세무서 공무직근로자(환경관리직) 채용</b><span class="ag">서광주세무서 · 문의 062-380-5242</span><a href="https://www.gojobs.go.kr/apmView.do?empmnsn=401837" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">1명</td>
-        <td class="pay" data-label="급여·조건">급여 공고문 확인 · 장애인 채용 우대</td>
-        <td class="how" data-label="접수방식">이메일 또는 방문 (접수 12.14~12.24)</td>
-      </tr>
-      <tr data-g="광산구">
-        <td class="dl" data-label="마감일"><b>12.24(목)</b><span class="dd hot">D-1</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">광산구</span></td>
-        <td class="job" data-label="공고"><b>2026년 다함께돌봄센터(늘봄) 돌봄교사 채용 공고</b><span class="ag">사단법인 광주디아코니아 · 광산구 다함께돌봄센터 늘봄</span><a href="https://www.gwangsan.go.kr/boardView.do?boardId=NEWS_NEW&amp;pageId=www3&amp;seq=734553" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">공고문 확인</td>
-        <td class="pay" data-label="급여·조건">보건복지부 2027년 다함께돌봄사업 지침 인건비 기준 · 하루 4시간 30분(휴게 30분 포함) · 주 5일 · 계약직</td>
-        <td class="how" data-label="접수방식">공고문 확인 (접수 12.8~12.24)</td>
-      </tr>
-      <tr data-g="남구">
-        <td class="dl" data-label="마감일"><b>12.24(목)</b><span class="dd hot">D-1</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">남구</span></td>
-        <td class="job" data-label="공고"><b>2027년 빛여울초등학교 시설관리직 대체인력 채용 공고</b><span class="ag">전남광주통합특별시교육청 남구 빛여울초등학교</span><a href="https://www.g-riseon.or.kr/287/partTimeJobInfo.do?q=YWN0JTNEdmlldyUyNlBhZ2VOdW0lM0Q0JTI2c2VxJTNEMjc2MA%3D%3D" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">공고문 확인</td>
-        <td class="pay" data-label="급여·조건">급여 공고문 확인 · 시설관리직 대체인력</td>
-        <td class="how" data-label="접수방식">공고문 확인 (접수 12.22~12.24)</td>
-      </tr>
-      <tr data-g="북구">
-        <td class="dl" data-label="마감일"><b>12.24(목)</b><span class="dd hot">D-1</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">북구</span></td>
-        <td class="job" data-label="공고"><b>2027년 북구 구립도서관 자료실 주말 근무자 채용 공고</b><span class="ag">북구청 도서관과</span><a href="https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=59071&amp;subCheck=Y" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">10명 (구립도서관 5개관 주말 자료실)</td>
-        <td class="pay" data-label="급여·조건">급여 공고문 확인 · 주말 근무(근무지 배정)</td>
-        <td class="how" data-label="접수방식">공고문 확인 (접수 12.23~12.24)</td>
-      </tr>
-      <tr data-g="근교교육">
-        <td class="dl" data-label="마감일"><b>12.28(월)</b><span class="tm">10:00</span><span class="dd">D-5</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">곡성</span> <span class="rg edu">근교</span></td>
-        <td class="job" data-label="공고"><b>2027년 곡성교육문화회관 지방공무원(열관리운영) 기간제 채용 공고</b><span class="ag">전남광주통합특별시교육청 곡성교육문화회관</span><a href="https://www.g-riseon.or.kr/287/partTimeJobInfo.do?q=YWN0JTNEdmlldyUyNlBhZ2VOdW0lM0QzJTI2c2VxJTNEMjg3NA%3D%3D" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">1명</td>
-        <td class="pay" data-label="급여·조건">결원대체 기간제 · 급여·세부 업무 공고문 확인</td>
-        <td class="how" data-label="접수방식">공고문 확인 (접수 12.22~12.28 10:00)</td>
-      </tr>
-      <tr data-g="서구">
-        <td class="dl" data-label="마감일"><b>12.28(월)</b><span class="tm">17:00</span><span class="dd">D-5</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">서구</span></td>
-        <td class="job" data-label="공고"><b>2027년 장애인일자리사업 참여자 추가 모집 공고(1차)</b><span class="ag">서구청 장애인희망복지과</span><a href="https://www.seogu.gwangju.kr/api/eminwon/gosiXmlView.es?method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;mid=a10807010000&amp;not_ancmt_mgt_no=57122" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">15명 (일반형 전일제 13 · 시간제 2)</td>
-        <td class="pay" data-label="급여·조건">급여 공고문 확인 · 2027년 참여자 모집</td>
-        <td class="how" data-label="접수방식">공고문 확인 (접수 12.18~12.28)</td>
-      </tr>
-      <tr data-g="광산구">
-        <td class="dl" data-label="마감일"><b>12.28(월)</b><span class="dd">D-5</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">광산구</span></td>
-        <td class="job" data-label="공고"><b>2027년 광산구 아이돌봄제공기관(2권역) 직원 채용 공고</b><span class="ag">광산구청 여성아동과 · 수행 세원사회적협동조합</span><a href="https://www.gwangsan.go.kr/boardView.do?boardId=NEWS_NEW&amp;pageId=www3&amp;seq=4404575" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">3명</td>
-        <td class="pay" data-label="급여·조건">주 40시간 · 성평등가족부 아이돌봄 지원사업 지침 기준 · 급여 공고문 확인</td>
-        <td class="how" data-label="접수방식">공고문 확인 (접수 12.14~12.28 17:00)</td>
-      </tr>
-      <tr data-g="광산구">
-        <td class="dl" data-label="마감일"><b>12.28(월)</b><span class="dd">D-5</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">광산구</span></td>
-        <td class="job" data-label="공고"><b>월곡2동 도시재생뉴딜사업 도시재생현장지원센터 현장활동가 모집 공고</b><span class="ag">광산구청 도시계획과</span><a href="https://www.gwangsan.go.kr/notView.do?notSn=45102&amp;pageId=www12" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">1명</td>
-        <td class="pay" data-label="급여·조건">시급 22,040원(연구보조원 단가) · 주 22시간·월 100시간 · 2027년 1~2월</td>
-        <td class="how" data-label="접수방식">방문만 · 광산구청 5층 도시계획과 · 평일 09~17시</td>
-      </tr>
-      <tr data-g="서구">
-        <td class="dl" data-label="마감일"><b>12.29(화)</b><span class="dd">D-6</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">서구</span></td>
-        <td class="job" data-label="공고"><b>2027년 상반기 광천동 마을환경정비 기간제근로자 모집 재공고</b><span class="ag">서구 광천동행정복지센터</span><a href="https://www.seogu.gwangju.kr/api/eminwon/employXmlView.es?method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;mid=a10810010000&amp;not_ancmt_mgt_no=57148" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">2명</td>
-        <td class="pay" data-label="급여·조건">시급 13,440원(2027 서구 생활임금) · 하루 3시간(09:00~12:00) · 주 5일 · 4대보험·주휴수당 포함</td>
-        <td class="how" data-label="접수방식">공고문 확인 (접수 12.22~12.29)</td>
-      </tr>
-      <tr data-g="동구 근교교육">
-        <td class="dl" data-label="마감일"><b>12.29(화)</b><span class="dd">D-6</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">동구</span> <span class="rg edu">교육</span></td>
-        <td class="job" data-label="공고"><b>한 방에 끝내는 AI 왕초보를 위한 인공지능 (2026년 12월)</b><span class="ag">광주여성인력개발센터</span><a href="https://www.womencenter.or.kr/wp_program/index.html?code=ncs&amp;mode=list" target="_blank" rel="noopener">센터 프로그램 보기</a></td>
-        <td class="qty" data-label="모집인원">센터 문의</td>
-        <td class="pay" data-label="급여·조건">온라인 진행 · 교육기간 2026-12-23~2027-02-12 · 수강료 39,600원(국민내일배움카드)</td>
-        <td class="how" data-label="접수방식">센터 홈페이지 확인 (접수 12.14~12.29)</td>
-      </tr>
-      <tr data-g="북구">
-        <td class="dl" data-label="마감일"><b>12.31(목)</b><span class="dd">D-8</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">북구</span></td>
-        <td class="job" data-label="공고"><b>기간제근로자(재활용품 거점수거시설 관리원) 채용 공고</b><span class="ag">북구청 청소행정과</span><a href="https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=59091&amp;subCheck=Y" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">2명</td>
-        <td class="pay" data-label="급여·조건">하루 6시간 이내(토요일 포함) · 주 5일 · 만 65세 이상(1962-01-01 이전 출생) · 급여 공고문 미기재(2027 생활임금 시급 13,440원 참고)</td>
-        <td class="how" data-label="접수방식">방문·이메일(서명 스캔본) · 12.31 18:00 도착분 · 062-410-6521 확인 (접수 12.28~12.31)</td>
-      </tr>
-      <tr data-g="서구">
-        <td class="dl" data-label="마감일"><b>12.31(목)</b><span class="dd">D-8</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">서구</span></td>
-        <td class="job" data-label="공고"><b>2027년 푸른서구청소기동반 기간제근로자 채용 공고</b><span class="ag">서구청 자원순환과</span><a href="https://www.seogu.gwangju.kr/api/eminwon/employXmlView.es?method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;mid=a10810010000&amp;not_ancmt_mgt_no=57116" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">4명</td>
-        <td class="pay" data-label="급여·조건">시간당 13,440원(2027 서구 생활임금) · 하루 5시간(09:00~15:00) · 주 5일 · 만 60세 이상 · 4대보험·주휴수당·연차수당</td>
-        <td class="how" data-label="접수방식">방문 또는 이메일 · 서구청 6층 자원순환과 (접수 12.21~12.31)</td>
-      </tr>
-      <tr data-g="북구">
-        <td class="dl" data-label="마감일"><b>2027.1.5(화)</b><span class="dd">D-13</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">북구</span></td>
-        <td class="job" data-label="공고"><b>2027년 북구보건소 건강주치의제 시범사업 기간제근로자 채용 공고</b><span class="ag">북구보건소 건강주치의추진단</span><a href="https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=59140&amp;subCheck=Y" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">4명 (간호사 1·물리치료사 1·사회복지사 1·영양사 1)</td>
-        <td class="pay" data-label="급여·조건">월 2,808,960원(4대보험 포함·2027 북구 생활임금) · 주 5일 하루 8시간 · 2027년 1~12월</td>
-        <td class="how" data-label="접수방식">공고문 확인 (접수 2027.1.4~1.5)</td>
-      </tr>
-      <tr data-g="북구">
-        <td class="dl" data-label="마감일"><b>2027.1.5(화)</b><span class="tm">18:00</span><span class="dd">D-13</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">북구</span></td>
-        <td class="job" data-label="공고"><b>2027년 공원녹지과 기간제근로자 채용 공고</b><span class="ag">북구청 공원녹지과</span><a href="https://eminwon.bukgu.gwangju.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?context=NTIS&amp;homepage_pbs_yn=Y&amp;jndinm=OfrNotAncmtEJB&amp;method=selectOfrNotAncmt&amp;methodnm=selectOfrNotAncmtRegst&amp;not_ancmt_mgt_no=59077&amp;subCheck=Y" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">54명 (공원관리 25·시설녹지 4·각화저수지 6·맨발산책로 2·가로수 17)</td>
-        <td class="pay" data-label="급여·조건">일급 80,640~129,040원(하루 6·8시간·단순·기능) · 주 5일(공원관리 단순 주말조 주 2일) · 2027년 2~11월</td>
-        <td class="how" data-label="접수방식">방문만(본인) · 09~18시·점심 12~13시 제외 · 북구 우치로 77 신관 5층 (접수 2027.1.4~1.5)</td>
-      </tr>
-      <tr data-g="서구">
-        <td class="dl" data-label="마감일"><b>2027.1.7(목)</b><span class="dd">D-15</span></td>
-        <td class="rgcell" data-label="지역"><span class="rg">서구</span></td>
-        <td class="job" data-label="공고"><b>광주 서구시설관리공단 2027년 기간제근로자 통합채용 공고 (53명)</b><span class="ag">서구시설관리공단</span><a href="https://seogufmc.or.kr/board.es?act=view&amp;bid=0006&amp;list_no=1941&amp;mid=a10201020100" target="_blank" rel="noopener">원문 공고 보기</a></td>
-        <td class="qty" data-label="모집인원">53명</td>
-        <td class="pay" data-label="급여·조건">세부 직무·급여 공고문 확인</td>
-        <td class="how" data-label="접수방식">공고문 확인</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="small">마감순 표는 2026년 12월 23일 저녁에 모은 공고 중 마감이 12월 24일 이후인 것만 추린 거예요 급여·모집인원 칸에 '공고문 확인'이라고 적힌 곳은 정리한 자료에 내용이 확인되지 않아 추정해서 적지 않았어요 동구 '교육' 표시 1건은 일자리가 아니라 광주여성인력개발센터 교육 과정이에요 지원 전에 꼭 원문 공고를 보고 접수처·서류·자격을 확인하세요</p>
-</section>
-
-<section id="guides" aria-labelledby="guides-h">
+<section id="guides" class="guides" aria-labelledby="guides-h">
   <h2 id="guides-h"><span class="no">가이드</span>이어서 볼 가이드와 교육 안내</h2>
   <p class="sub">일자리 공고를 읽다 막히는 부분은 아래 글에서 더 자세히 풀었어요</p>
 
@@ -395,6 +578,7 @@ footer a{color:var(--main)}
 
 </main>
 <footer>여기는 공식 기관이 아니에요 신청 전에 꼭 원문을 확인해 주세요<br><a href="../">광주 사장님 지원금 길잡이</a> · <a href="../guides/">사장님 길잡이 글</a> · <a href="../privacy.html">개인정보 처리방침</a> · <a href="https://jdstr86.github.io/contact.html">문의</a> · <a href="https://jdstr86.github.io/terms.html">이용약관</a></footer>
+
 <script>
 /* 1) 2027 생활임금·주휴수당 계산기 (순수 JS) */
 (function(){
@@ -456,7 +640,6 @@ footer a{color:var(--main)}
   });
   calc();
 })();
-
 /* 2) 자소서 항목 30자 탈락 체크기 (순수 JS) */
 (function(){
   var ta=document.getElementById('cover');
@@ -493,18 +676,18 @@ footer a{color:var(--main)}
   chk();
 })();
 
-/* 3) 지역 필터 */
+/* 3) 지역 필터 — 공고 카드(<details>)를 지역 값으로 거르기 */
 (function(){
   var fbtns=Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
-  var rows=Array.prototype.slice.call(document.querySelectorAll('#jobTable tbody tr'));
+  var rows=Array.prototype.slice.call(document.querySelectorAll('#jobList details.job'));
   var fmsg=document.getElementById('fmsg');
   function label(f){return f==='all'?'전체':(f==='근교교육'?'근교/교육':f);}
   function applyFilter(f){
     var n=0;
-    rows.forEach(function(tr){
-      var g=(tr.getAttribute('data-g')||'').split(' ');
+    rows.forEach(function(d){
+      var g=(d.getAttribute('data-g')||'').split(' ');
       var show=(f==='all'||g.indexOf(f)>=0);
-      tr.style.display=show?'':'none';
+      d.style.display=show?'':'none';
       if(show)n++;
     });
     fbtns.forEach(function(b){
@@ -512,12 +695,27 @@ footer a{color:var(--main)}
       b.classList.toggle('on',on);
       b.setAttribute('aria-pressed',on?'true':'false');
     });
-    if(f==='all') fmsg.textContent='전체 '+n+'건을 마감순으로 보여 주고 있어요';
+    if(f==='all') fmsg.textContent='전체 '+n+'건을 마감 빠른 순으로 보여 주고 있어요';
     else if(n) fmsg.textContent='“'+label(f)+'” 공고 '+n+'건만 보여 주고 있어요';
     else fmsg.textContent='“'+label(f)+'” 공고는 2026-12-23 기준 없어요';
   }
   fbtns.forEach(function(b){
     b.addEventListener('click',function(){applyFilter(b.getAttribute('data-f'));});
+  });
+})();
+
+/* 4) 상단 도구 알약 → 아래 추가 기능 펼치고 그 자리로 이동 */
+(function(){
+  var qbtns=Array.prototype.slice.call(document.querySelectorAll('.qbtn'));
+  qbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var d=document.getElementById(b.getAttribute('data-open'));
+      if(!d)return;
+      d.open=true;
+      if(d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'});
+      var s=d.querySelector('summary');
+      if(s&&s.focus)s.focus({preventScroll:true});
+    });
   });
 })();
 </script>
@@ -579,6 +777,5 @@ footer a{color:var(--main)}
     var id=b.id||'';
     fire(name,abs(id?'#'+id:'#'+((b.tagName||'').toLowerCase())));
   },true);
-})();
-</script>
+})();</script>
 </body></html>
