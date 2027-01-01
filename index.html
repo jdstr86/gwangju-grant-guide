@@ -331,7 +331,7 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
 
   <h2>확인 중인 공고 <span class="cnt"><span id="check-n">5</span>건</span></h2>
   <p class="note">상시이거나 공고 일정이 확인되지 않아 원문을 더 봐야 하는 항목이에요</p>
-  <div id="check">
+  <div id="check-list">
     <article class="card"><div class="top"><h3>소상공인 경영안정 바우처(2026)</h3><span class="badge b-check">상시·확인 중</span></div></article>
     <article class="card"><div class="top"><h3>희망리턴패키지(2026)</h3><span class="badge b-check">상시·확인 중</span></div></article>
     <article class="card"><div class="top"><h3>소상공인 AI 활용지원(2026)</h3><span class="badge b-check">상시·확인 중</span></div></article>
@@ -641,7 +641,7 @@ footer .fmore a{font-weight:700;min-height:40px;display:inline-flex;align-items:
     var done=L.filter(function(r){return r['상태']==='마감';});
     fill('open',open,'고른 조건에 지금 접수 중인 공고가 없어요');
     fill('plan',plan,'고른 조건에 예정된 공고가 없어요');
-    fill('check',check,'고른 조건에 확인 중인 공고가 없어요');
+    fill('check-list',check,'고른 조건에 확인 중인 공고가 없어요');
     fill('done',done,'고른 조건에 지난 공고가 없어요');
     document.getElementById('open-n').textContent=open.length;
     document.getElementById('plan-n').textContent=plan.length;
