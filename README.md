@@ -11,3 +11,12 @@
 - 방문자의 개인정보를 모으지 않고, 주민번호·계좌번호·지원 신청서 같은 민감정보는 시트·파일·`config.json`에 넣지 않습니다.
 - 공고문에 **공개된 담당 부서 연락처(이메일)**만 싣고, 개인 휴대폰 번호·개인 이메일은 싣지 않습니다.
 - 키·토큰·`.env`는 저장소에 넣지 않습니다. 자세한 안내와 2026H2 체크리스트는 [`SECURITY.md`](SECURITY.md)를 봐 주세요.
+
+## 일자리 공고 페이지(`/jobs/`) 다시 만들기
+
+`jobs/index.html`의 공고 카드를 고친 뒤에는 저장소 루트에서 아래 한 줄을 실행하면 구별·어르신·전남 랜딩 7개(`jobs/{bukgu,gwangsan,seogu,namgu,donggu,senior,jeonnam}.html`), 개별 공고 상세(`jobs/p/*.html`), `sitemap.xml`이 함께 갱신됩니다.
+
+```bash
+python3 scripts/build_seo_pages.py
+```
+

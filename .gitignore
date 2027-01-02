@@ -11,3 +11,7 @@ credentials*.json
 Thumbs.db
 *.log
 node_modules/
+
+# Python
+__pycache__/
+*.pyc
