@@ -157,6 +157,11 @@ gtag('config','G-Y4NQ6HPEVG');
 ADSENSE = """<!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8021081558049372" crossorigin="anonymous"></script>"""
 
+# 개별 상세 페이지(jobs/p/*.html)에만 AdSense 승인 전까지 스크립트를 끈다.
+# 승인 후에는 여기를 True 로 바꾸고 스크립트를 한 번 돌리면 97개 전부 복원된다.
+# 홈(/), /jobs/, 랜딩 7개(jobs/*.html), 해설(guides/), 신뢰 페이지는 이 값과 무관하게 유지.
+ADSENSE_ON_DETAIL = False
+
 
 # ---------------------------------------------------------------------------
 # helpers
@@ -443,8 +448,9 @@ def all_count_nav_html(counts, total, current=None, prefix="", jobs_href="./"):
     return '<nav class="lpnav" aria-label="지역별·주제별 일자리 공고 페이지">' + "".join(parts) + "</nav>"
 
 
-def head_block(doc_title, desc, canonical, css, lds):
+def head_block(doc_title, desc, canonical, css, lds, adsense: bool = True):
     ld_html = "\n".join(jsonld_script(x) for x in lds)
+    ads_html = (ADSENSE + "\n") if adsense else ""
     return f"""<!doctype html>
 <html lang="ko"><head>
 {GA4}
@@ -456,8 +462,7 @@ def head_block(doc_title, desc, canonical, css, lds):
 <meta property="og:url" content="{esc(canonical)}">
 <meta property="og:type" content="website">
 <style>{css}{EXTRA_CSS}</style>
-{ADSENSE}
-<link rel="canonical" href="{esc(canonical)}">
+{ads_html}<link rel="canonical" href="{esc(canonical)}">
 {ld_html}
 </head><body>"""
 
@@ -647,7 +652,7 @@ def render_detail(c, css: str, date: str, counts: dict, total_cards: int) -> str
     # 같은 조건 nav (랜딩 7개 + 전체) — 상세 페이지 기준 상대경로 ../
     nav_pre = all_count_nav_html(counts, total_cards, current=None, prefix="../", jobs_href="../")
 
-    html_doc = head_block(doc_title, desc, canonical, css, lds)
+    html_doc = head_block(doc_title, desc, canonical, css, lds, adsense=ADSENSE_ON_DETAIL)
     html_doc += f"""
 <header><div class="wrap">
   <a class="back" href="../">← 일자리 공고 전체 보기</a> · <a class="back" href="../../">광주 사장님 지원금 길잡이</a>
